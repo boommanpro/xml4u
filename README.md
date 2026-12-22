@@ -19,4 +19,4 @@ The best XML visualization and processing tool.
 1. 直接点击编辑页面操作： [https://boommanpro.github.io/xml4u/editor](https://boommanpro.github.io/xml4u/editor)
 2. 使用url进行传递： [https://boommanpro.github.io/xml4u/editor?data={"hello":"world"}](https://boommanpro.github.io/xml4u/editor?data=%7B%22hello%22%3A%22world%22%7D)
 3. 现将内容copy到剪切板，然后点击链接： [https://boommanpro.github.io/xml4u/editor?data=copyFromClipboard](https://boommanpro.github.io/xml4u/editor?data=copyFromClipboard)
-    可以结合raycast的快捷键使用。
+   可以结合raycast的快捷键使用。

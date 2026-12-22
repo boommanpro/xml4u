@@ -98,7 +98,6 @@ export const useEditorStore = create<EditorState>()((set, get) => ({
         return true;
       },
     },
-
   ],
 
   async runCommand(id: MessageKey) {

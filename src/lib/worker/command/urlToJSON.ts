@@ -90,7 +90,7 @@ function mapStringify(m: Map<string, any>) {
           children.push(doStringify(v, k));
         } else if (Array.isArray(v)) {
           const items = v.map((item: any) =>
-            item instanceof Map ? doStringify(item, k) : `<${k}>${escapeXml(String(item))}</${k}>`
+            item instanceof Map ? doStringify(item, k) : `<${k}>${escapeXml(String(item))}</${k}>`,
           );
           children.push(...items);
         } else {

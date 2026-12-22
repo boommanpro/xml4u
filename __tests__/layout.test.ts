@@ -30,26 +30,14 @@ describe("genFlowNodes", () => {
   });
 
   test("element with nested object", () => {
-    checkNodes(
-      "<root><key>value</key><inner><a>1</a><b>2</b></inner></root>",
-      3,
-      2,
-    );
+    checkNodes("<root><key>value</key><inner><a>1</a><b>2</b></inner></root>", 3, 2);
   });
 
   test("element with array", () => {
-    checkNodes(
-      "<root><item>1</item><item>2</item></root>",
-      3,
-      2,
-    );
+    checkNodes("<root><item>1</item><item>2</item></root>", 3, 2);
   });
 
   test("element with attribute and child", () => {
-    checkNodes(
-      '<root id="1"><name>test</name></root>',
-      2,
-      1,
-    );
+    checkNodes('<root id="1"><name>test</name></root>', 2, 1);
   });
 });

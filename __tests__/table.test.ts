@@ -45,7 +45,7 @@ describe("buildTableGrid", () => {
     checkText("<root />", [
       [
         { type: "key", text: "root" },
-        { type: "value", text: "\"\"" },
+        { type: "value", text: '""' },
       ],
     ]);
   });
@@ -67,11 +67,7 @@ describe("buildTableGrid", () => {
         { type: "key", text: "a" },
         { type: "value", text: "1" },
       ],
-      [
-        { type: "dummyKey" },
-        { type: "key", text: "b" },
-        { type: "value", text: "2" },
-      ],
+      [{ type: "dummyKey" }, { type: "key", text: "b" }, { type: "value", text: "2" }],
     ]);
   });
 
@@ -82,11 +78,7 @@ describe("buildTableGrid", () => {
         { type: "key", text: "@attr" },
         { type: "value", text: "value" },
       ],
-      [
-        { type: "dummyKey" },
-        { type: "key", text: "#text" },
-        { type: "value", text: "text" },
-      ],
+      [{ type: "dummyKey" }, { type: "key", text: "#text" }, { type: "value", text: "text" }],
     ]);
   });
 
@@ -98,12 +90,7 @@ describe("buildTableGrid", () => {
         { type: "index", text: "0" },
         { type: "value", text: "1" },
       ],
-      [
-        { type: "dummyKey" },
-        { type: "dummyKey" },
-        { type: "index", text: "1" },
-        { type: "value", text: "2" },
-      ],
+      [{ type: "dummyKey" }, { type: "dummyKey" }, { type: "index", text: "1" }, { type: "value", text: "2" }],
     ]);
   });
 
@@ -115,12 +102,7 @@ describe("buildTableGrid", () => {
         { type: "key", text: "a" },
         { type: "value", text: "1" },
       ],
-      [
-        { type: "dummyKey" },
-        { type: "dummyKey" },
-        { type: "key", text: "b" },
-        { type: "value", text: "2" },
-      ],
+      [{ type: "dummyKey" }, { type: "dummyKey" }, { type: "key", text: "b" }, { type: "value", text: "2" }],
     ]);
   });
 

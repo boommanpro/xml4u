@@ -433,10 +433,7 @@ export class Tree implements TreeObject {
  * Escapes text for use in XML content.
  */
 function escapeXMLText(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /**

@@ -67,9 +67,7 @@ function rowsToXml(data: any[], withHeader?: boolean): string {
   } else {
     for (const row of data) {
       if (Array.isArray(row)) {
-        const children = row
-          .map((v) => `<col>${escapeXml(String(v ?? ""))}</col>`)
-          .join("");
+        const children = row.map((v) => `<col>${escapeXml(String(v ?? ""))}</col>`).join("");
         rows.push(`<row>${children}</row>`);
       } else {
         rows.push(`<row><col>${escapeXml(String(row ?? ""))}</col></row>`);
