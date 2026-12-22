@@ -322,7 +322,15 @@ export class Tree implements TreeObject {
     for (const attrKey of attrKeys) {
       const attrNode = this.getChild(node, attrKey)!;
       const attrName = attrKey.substring(1); // Remove "@" prefix
-      stringified += ` ${attrName}="${escapeXMLAttr(String(attrNode.value ?? ""))}"`;
+      const attrValue = escapeXMLAttr(String(attrNode.value ?? ""));
+      if (!options.pure) {
+        // Record where the value sits, like text nodes, so attribute diffs can be highlighted and revealed.
+        attrNode.boundOffset = offset + stringified.length + 1; // the attribute name, right after the space
+        attrNode.offset = attrNode.boundOffset + attrName.length + 2; // inside the quotes
+        attrNode.length = attrValue.length;
+        computeAndSetBoundLength(attrNode);
+      }
+      stringified += ` ${attrName}="${attrValue}"`;
     }
 
     if (childKeys.length === 0 && textKeys.length === 0) {

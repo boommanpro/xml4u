@@ -123,3 +123,18 @@ describe("isEquals", () => {
     expectIsEquals("<root><a>1</a></root>", "<root><b>1</b></root>", false);
   });
 });
+
+describe("attribute positions", () => {
+  test("attribute values are located after stringify, like text nodes", () => {
+    const tree = parseXML('<order id="1001"><item sku="A-1" qty="2"/></order>');
+    expect(tree.stringify({ format: true })).toBe('<order id="1001">\n  <item sku="A-1" qty="2" />\n</order>');
+
+    const order = tree.getChild(tree.root()!, "order")!;
+    const id = tree.getChild(order, "@id")!;
+    const qty = tree.getChild(tree.getChild(order, "item")!, "@qty")!;
+    expect(tree.text.slice(id.offset, id.offset + id.length)).toBe("1001");
+    expect(tree.text.slice(qty.offset, qty.offset + qty.length)).toBe("2");
+    expect(tree.text.slice(qty.boundOffset, qty.boundOffset + qty.boundLength)).toBe('qty="2');
+    expect(tree.findNodeAtOffset(qty.offset + 1)).toMatchObject({ node: { id: qty.id }, target: "value" });
+  });
+});

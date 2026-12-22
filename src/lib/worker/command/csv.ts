@@ -1,4 +1,4 @@
-import { Tree, TreeObject } from "@/lib/parser";
+import { getChildrenKeys, isIterable, type Node, Tree, TreeObject } from "@/lib/parser";
 import Papa from "papaparse";
 
 export interface CsvOptions {
@@ -60,7 +60,10 @@ function rowsToXml(data: any[], withHeader?: boolean): string {
   if (withHeader && data.length > 0 && typeof data[0] === "object") {
     for (const row of data) {
       const children = Object.entries(row as Record<string, string>)
-        .map(([k, v]) => `<${k}>${escapeXml(String(v ?? ""))}</${k}>`)
+        .map(([k, v]) => {
+          const tag = toTagName(k);
+          return `<${tag}>${escapeXml(String(v ?? ""))}</${tag}>`;
+        })
         .join("");
       rows.push(`<row>${children}</row>`);
     }
@@ -78,33 +81,60 @@ function rowsToXml(data: any[], withHeader?: boolean): string {
   return `<rows>${rows.join("")}</rows>`;
 }
 
-function toCsvJSON(tree: Tree): { json?: any; errorKey?: string } {
-  const root = tree.root();
+// Header names become element names, so "Region Code" or "2024" need a nudge to be a valid tag.
+function toTagName(name: string): string {
+  const tag = name.replace(/[^A-Za-z0-9_.-]/g, "_");
+  return /^[A-Za-z_]/.test(tag) ? tag : `_${tag}`;
+}
 
-  if (root?.type !== "array") {
+function toCsvJSON(tree: Tree): { json?: any; errorKey?: string } {
+  // An XML document always has exactly one root element, so the records live one level down:
+  // the single repeated child element of the root (`<rows><row>…</row>…</rows>`).
+  const rootElement = onlyChild(tree, tree.root(), (child) => child.type === "object");
+  const arrays = rootElement
+    ? tree
+        .mapChildren(rootElement, (child, key) =>
+          child.type === "array" && !key.startsWith("@") && key !== "#text" && key !== "#cdata" ? child : undefined,
+        )
+        .filter((child): child is Node => child !== undefined)
+    : [];
+  const records = arrays.length === 1 ? arrays[0] : undefined;
+
+  if (!records) {
     return { errorKey: "CsvCvrtErrNotArray" };
   }
 
-  let hasHeader: boolean;
+  const cell = (node: Node) => unquote(tree.stringifyNode(node, { pure: true }));
+  // `<row><col>a</col><col>b</col></row>`: a headerless row, every value sits in the same `<col>` element.
+  const colValues = (node: Node): string[] | undefined => {
+    const cols = onlyChild(tree, node, (child) => child.type === "array");
+    if (!cols || tree.mapChildren(cols, (child) => isIterable(child)).some(Boolean)) {
+      return undefined;
+    }
+    return tree.mapChildren(cols, cell);
+  };
+
+  let hasHeader: boolean | undefined;
   let errorKey: string | undefined;
 
-  const json = tree.mapChildren(root, (node, key) => {
+  const json = tree.mapChildren(records, (node) => {
     if (errorKey) {
       return;
     }
 
+    const cols = colValues(node);
     if (hasHeader === undefined) {
-      hasHeader = node.type === "object";
+      hasHeader = cols === undefined;
     }
 
     if (node.type === "object" && hasHeader) {
       const obj: Record<string, string> = {};
       tree.mapChildren(node, (child, key) => {
-        obj[unquote(key)] = unquote(tree.stringifyNode(child, { pure: true }));
+        obj[unquote(key)] = cell(child);
       });
       return obj;
-    } else if (node.type === "array" && !hasHeader) {
-      return tree.mapChildren(node, (child) => unquote(tree.stringifyNode(child, { pure: true })));
+    } else if (cols && !hasHeader) {
+      return cols;
     } else {
       errorKey = "CsvCvrtErrNotMatchHeader";
       return;
@@ -112,6 +142,18 @@ function toCsvJSON(tree: Tree): { json?: any; errorKey?: string } {
   });
 
   return { json, errorKey };
+}
+
+function onlyChild(tree: Tree, node: Node | undefined, pred: (child: Node) => boolean): Node | undefined {
+  if (!node) {
+    return undefined;
+  }
+  const [key] = getChildrenKeys(node);
+  if (key === undefined) {
+    return undefined;
+  }
+  const child = tree.getChild(node, key);
+  return child && pred(child) ? child : undefined;
 }
 
 function unquote(s: string) {

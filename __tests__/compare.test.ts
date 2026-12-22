@@ -108,3 +108,21 @@ describe("semanticCompare", () => {
     });
   });
 });
+
+describe("compareXML attribute diffs", () => {
+  test("attribute differences point at the attribute value", () => {
+    const ltree = parseXML('<order><item qty="2"/><status>shipped</status></order>');
+    const rtree = parseXML('<order><item qty="3"/><status>delivered</status></order>');
+    ltree.stringify({ format: true });
+    rtree.stringify({ format: true });
+
+    const pairs = compareTree(ltree.toObject(), rtree.toObject());
+    const sides = pairs.map(({ left, right }) => [
+      ltree.text.slice(left!.offset, left!.offset + left!.length),
+      rtree.text.slice(right!.offset, right!.offset + right!.length),
+    ]);
+    // Unlike a JSON leaf, an XML text node spans the whole element (`<status>…</status>`).
+    expect(sides[0]).toEqual(["2", "3"]);
+    expect(sides[1]).toEqual(["<status>shipped</status>", "<status>delivered</status>"]);
+  });
+});
