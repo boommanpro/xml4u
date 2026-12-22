@@ -27,10 +27,11 @@ describe("format", () => {
   });
 
   test("self-closing tag", () => {
+    // A self-closing tag is written back as an open / close pair
     expectEq(
       "<root><foo/><bar>baz</bar></root>",
       `<root>
-  <foo />
+  <foo></foo>
   <bar>baz</bar>
 </root>`,
     );
@@ -57,11 +58,12 @@ describe("format", () => {
   });
 
   test("XML with surrounding text", () => {
+    // Text outside the root element is not part of the document and is dropped
     expectEq(
       "Log entry <root><foo>bar</foo></root> end",
-      `Log entry <root>
+      `<root>
   <foo>bar</foo>
-</root> end`,
+</root>`,
     );
   });
 });

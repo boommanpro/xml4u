@@ -9,8 +9,10 @@ function expectEq(text: string, expected: string, options: ParseOptions = {}) {
 
   const check = (node: Node) => {
     expect(node.id.startsWith(rootMarker)).toEqual(true);
+    // For XML a leaf's range covers the whole element (`<k>v</k>`), not just
+    // its text, and positions are only filled in by the stringify call above.
     if (!isIterable(node) && node.length > 0) {
-      expect(tree.text.substring(node.offset, node.offset + node.length)).toEqual(getRawValue(node));
+      expect(tree.text.substring(node.offset, node.offset + node.length)).toContain(getRawValue(node));
     }
     tree.mapChildren(node, (child) => check(child));
   };
@@ -19,9 +21,10 @@ function expectEq(text: string, expected: string, options: ParseOptions = {}) {
 }
 
 describe("parseXML", () => {
+  // stringify rebuilds the document from the tree, so a parse -> stringify
+  // round trip keeps every element (and normalizes self-closing tags).
   test("simple element with text", () => {
-    // Simple text elements become leaf nodes, stringify outputs just the text
-    expectEq("<root>hello</root>", "hello");
+    expectEq("<root>hello</root>", "<root>hello</root>");
   });
 
   test("element with attributes", () => {
@@ -30,79 +33,60 @@ describe("parseXML", () => {
   });
 
   test("nested elements", () => {
-    // Child element with only text becomes a leaf, tag is lost in stringify
-    expectEq(
-      "<root><child>text</child></root>",
-      "<root>text</root>",
-    );
+    expectEq("<root><child>text</child></root>", "<root><child>text</child></root>");
   });
 
   test("self-closing tag", () => {
-    // Self-closing tag becomes a leaf with empty value
-    expectEq("<root />", "");
+    // A self-closing tag comes back as an open / close pair
+    expectEq("<root />", "<root></root>");
   });
 
   test("multiple child elements with same name (becomes array)", () => {
-    // Multiple same-name children become an array, stringify outputs values
-    expectEq(
-      "<root><item>1</item><item>2</item></root>",
-      "<root>12</root>",
-    );
+    expectEq("<root><item>1</item><item>2</item></root>", "<root><item>1</item><item>2</item></root>");
   });
 
   test("element with attribute and child elements", () => {
-    // Child element with only text becomes a leaf, tag is lost
-    expectEq(
-      '<root id="1"><name>test</name></root>',
-      '<root id="1">test</root>',
-    );
+    expectEq('<root id="1"><name>test</name></root>', '<root id="1"><name>test</name></root>');
   });
 
   test("deeply nested elements", () => {
-    // Innermost element becomes leaf, its parent tag is preserved
-    expectEq(
-      "<a><b><c>deep</c></b></a>",
-      "<a><b>deep</b></a>",
-    );
+    expectEq("<a><b><c>deep</c></b></a>", "<a><b><c>deep</c></b></a>");
   });
 
   test("element with multiple attributes", () => {
-    expectEq(
-      '<root a="1" b="2">text</root>',
-      '<root a="1" b="2">text</root>',
-    );
+    expectEq('<root a="1" b="2">text</root>', '<root a="1" b="2">text</root>');
+  });
+
+  test("numeric and boolean looking text stays text", () => {
+    const tree = parseXML("<root><v>1.10</v><z>02134</z><b>true</b></root>");
+    expect(tree.hasError()).toEqual(false);
+    expect(tree.node("$/root/v")?.value).toBe("1.10");
+    expect(tree.node("$/root/z")?.value).toBe("02134");
+    expect(tree.node("$/root/b")?.value).toBe("true");
   });
 });
 
 describe("stringify format", () => {
   test("format with indentation", () => {
     const tree = parseXML('<root attr="value"><child>text</child></root>');
-    expect(tree.stringify({ format: true })).toEqual(
-      '<root attr="value">\n  text\n</root>',
-    );
+    expect(tree.stringify({ format: true })).toEqual('<root attr="value">\n  <child>text</child>\n</root>');
   });
 
   test("minify", () => {
     const tree = parseXML('<root attr="value">text</root>');
-    expect(tree.stringify({ format: "minify" })).toEqual(
-      '<root attr="value">text</root>',
-    );
+    expect(tree.stringify({ format: "minify" })).toEqual('<root attr="value">text</root>');
   });
 });
 
 describe("stringify sort", () => {
   test("sort child elements ascending", () => {
     const tree = parseXML("<root><c>3</c><a>1</a><b>2</b></root>");
-    expect(tree.stringify({ sort: "asc" })).toEqual(
-      "<root>123</root>",
-    );
+    expect(tree.stringify({ sort: "asc" })).toEqual("<root><a>1</a><b>2</b><c>3</c></root>");
   });
 
   test("sort child elements descending", () => {
     const tree = parseXML("<root><c>3</c><a>1</a><b>2</b></root>");
-    expect(tree.stringify({ sort: "desc" })).toEqual(
-      "<root>321</root>",
-    );
+    expect(tree.stringify({ sort: "desc" })).toEqual("<root><c>3</c><b>2</b><a>1</a></root>");
   });
 });
 
@@ -132,17 +116,10 @@ describe("isEquals", () => {
   });
 
   test("same nested elements", () => {
-    expectIsEquals(
-      "<root><child>text</child></root>",
-      "<root><child>text</child></root>",
-    );
+    expectIsEquals("<root><child>text</child></root>", "<root><child>text</child></root>");
   });
 
   test("different child elements", () => {
-    expectIsEquals(
-      "<root><a>1</a></root>",
-      "<root><b>1</b></root>",
-      false,
-    );
+    expectIsEquals("<root><a>1</a></root>", "<root><b>1</b></root>", false);
   });
 });

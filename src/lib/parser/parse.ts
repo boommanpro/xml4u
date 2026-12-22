@@ -1,11 +1,6 @@
 import { toPointer } from "@/lib/idgen/pointer";
 import { XMLParser } from "fast-xml-parser";
-import {
-  type Node,
-  type ParseOptions,
-  type ContextError,
-  type NodeType,
-} from "./node";
+import { type Node, type ParseOptions, type ContextError, type NodeType } from "./node";
 import { Tree } from "./tree";
 
 /**
@@ -45,6 +40,9 @@ function doParseXML(text: string, options?: ParseOptions) {
     processEntities: true,
     htmlEntities: true,
     trimValues: false,
+    // In XML every value is text: keep "1.10", "02134" or "true" as written
+    // instead of letting the parser coerce them to numbers / booleans.
+    parseTagValue: false,
     commentPropName: "#comment",
     cdataPropName: "#cdata",
   });
