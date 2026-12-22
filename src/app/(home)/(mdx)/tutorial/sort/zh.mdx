@@ -1,16 +1,18 @@
 import Refer from "../Refer";
 
 export const metadata = {
-  title: "如何按 key 的字典序对 XML 进行排序？",
+  title: "如何按元素名的字典序对 XML 进行排序？",
   keywords: ["XML 排序", "XML 升序排序", "XML 降序排序", "在线 XML 排序"],
-  description: "学习如何按字母顺序对 XML 对象进行升序/降序排序，掌握 XML 排序技巧和最佳实践。",
+  description: "学习如何按元素名的字母顺序对 XML 进行升序/降序排序，掌握 XML 排序技巧和最佳实践。",
 };
 
-# 如何按 key 的字典序对 XML 进行排序？
+# 如何按元素名的字典序对 XML 进行排序？
 
-XML 排序是按特定顺序组织键值对的过程，能增强可读性、确保数据展示一致性，并便于对 XML 对象做修改或比较。正确排序的 XML 在调试和文档编写中特别有价值。
+XML 排序是把每个元素的子元素按元素名重新排列的过程，能让结构相同、书写顺序不同的两份 XML 在比较时差异集中在一起，也便于阅读和维护。
 
-XML For You 支持自动排序（按升序排序，默认不启用）和手动排序（按升序和降序排序都支持），并且排序是递归的，会对嵌套的 XML 对象也进行排序。开启自动排序的方式如下：
+XML For You 支持自动排序（按升序排序，默认不启用）和手动排序（升序和降序都支持）。排序是递归的，嵌套的元素也会被排序；同名子元素（例如多个 `<tag>`）保持原有顺序不变。
+
+开启自动排序的方式如下：
 
 1. 点击侧边栏的「自动排序」启用自动排序；
 2. 将原始 XML 字符串粘贴到左侧编辑器中，黏贴时会自动排序。
@@ -24,24 +26,32 @@ XML For You 支持自动排序（按升序排序，默认不启用）和手动�
 
 **未排序 XML：**
 
-```json
-{
-  "邮箱": "user@example.com",
-  "姓名": "张三",
-  "年龄": 30,
-  "是否活跃": true
-}
+```xml
+<book id="bk101">
+  <title>XML For You</title>
+  <author>boommanpro</author>
+  <year>2026</year>
+  <tags>
+    <tag>xml</tag>
+    <tag>formatter</tag>
+  </tags>
+</book>
 ```
 
 **排序后（升序）：**
 
-```json
-{
-  "年龄": 30,
-  "邮箱": "user@example.com",
-  "是否活跃": true,
-  "姓名": "张三"
-}
+```xml
+<book id="bk101">
+  <author>boommanpro</author>
+  <tags>
+    <tag>xml</tag>
+    <tag>formatter</tag>
+  </tags>
+  <title>XML For You</title>
+  <year>2026</year>
+</book>
 ```
+
+排序按元素名的 Unicode 码位比较，区分大小写（大写字母排在小写字母之前）。属性不参与排序，位置保持不变。
 
 <Refer />

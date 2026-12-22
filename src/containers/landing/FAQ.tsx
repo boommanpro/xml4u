@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Section from "@/components/Section";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Typography from "@/components/ui/typography";
@@ -21,7 +20,7 @@ export default function FAQ() {
         </FaqItem>
         <FaqItem question="q_support_features">
           <Typography className="text-base">
-            {Array.from({ length: 14 }, (_, i) => i + 1).map((i) => (
+            {Array.from({ length: 13 }, (_, i) => i + 1).map((i) => (
               // @ts-ignore
               <li key={i}>{t(`a_support_features${i}`)}</li>
             ))}
@@ -29,22 +28,6 @@ export default function FAQ() {
         </FaqItem>
         <FaqItem question="q_advantages">
           <Advantages />
-        </FaqItem>
-        <FaqItem question="q_what_is_jq">
-          <Typography className="text-base">
-            {t.rich("a_what_is_jq", {
-              jq: (children) => (
-                <Link
-                  prefetch={false}
-                  href="https://jqlang.github.io/jq/manual/v1.7/#basic-filters"
-                  target="_blank"
-                  className="text-blue-600 hover:text-blue-800"
-                >
-                  {children}
-                </Link>
-              ),
-            })}
-          </Typography>
         </FaqItem>
       </Accordion>
     </Section>
@@ -78,10 +61,9 @@ function Advantages() {
           "Structured Comparison & Text Comparison",
           "Nested Parse",
           "Validate with Error Context Display",
-          "BigInt & int64 Support",
+          "Values Kept as Written",
           "Convert From/To CSV",
           "Reveal via XML Path",
-          "Support jq",
         ].map((feature: MessageKey) => (
           <tr key={feature} className="border-b last:border-b-0">
             <td className="bg-muted py-2 px-4 font-medium border-r">{t(feature)}</td>

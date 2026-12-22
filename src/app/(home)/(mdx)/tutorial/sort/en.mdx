@@ -1,48 +1,58 @@
 import Refer from "../Refer";
 
 export const metadata = {
-  title: "How to Sort XML by Key?",
-  keywords: ["XML sort", "sort XML", "XML key sort", "online XML sorter", "XML formatter", "XML tools"],
+  title: "How to Sort XML by Element Name?",
+  keywords: ["XML sort", "XML ascending sort", "XML descending sort", "online XML sorter"],
   description:
-    "A free online tool to sort XML data alphabetically. Sorts keys in XML objects, including nested objects and arrays. Simple, fast, and efficient.",
+    "Learn how to sort XML elements in ascending or descending order by name and pick up XML sorting tips and best practices.",
 };
 
-# How to Sort XML by Key?
+# How to Sort XML by Element Name?
 
-XML sorting is the process of organizing key-value pairs in a specific order, which can enhance readability, ensure consistent data presentation, and facilitate modification or comparison of XML objects. Properly sorted XML is particularly valuable in debugging and documentation.
+XML sorting rearranges the child elements of every element by name. It lets two XML documents with the same structure but a different writing order line up when compared, and makes documents easier to read and maintain.
 
-XML For You supports automatic sorting (ascending by default, not enabled by default) and manual sorting (both ascending and descending are supported), and the sorting is recursive, which means that nested XML objects will also be sorted. To enable automatic sorting:
+XML For You supports automatic sorting (ascending, off by default) and manual sorting (both ascending and descending). Sorting is recursive, so nested elements are sorted as well; repeated elements with the same name (such as several `<tag>` elements) keep their original order.
 
-1. Click "Auto Sort" on the sidebar to enable automatic sorting;
-2. Paste the original XML string into the left editor, and it will be sorted automatically upon pasting.
+To enable automatic sorting:
 
-If you need to manually sort in descending order, you can do this:
+1. Click "Auto Sort" in the sidebar to enable automatic sorting;
+2. Paste the raw XML string into the left editor; it is sorted automatically when pasted.
 
-1. Paste the original XML string into the left editor;
-2. Click "Search Command" at the top, find "**XML Sort (Descending)**", and click to execute.
+If you need to sort in descending order manually:
+
+1. Paste the raw XML string into the left editor;
+2. Click "Search Command" at the top, find "**Sort XML (descending)**" and run it.
 
 ## Example
 
 **Unsorted XML:**
 
-```json
-{
-  "email": "user@example.com",
-  "name": "John Doe",
-  "age": 30,
-  "is_active": true
-}
+```xml
+<book id="bk101">
+  <title>XML For You</title>
+  <author>boommanpro</author>
+  <year>2026</year>
+  <tags>
+    <tag>xml</tag>
+    <tag>formatter</tag>
+  </tags>
+</book>
 ```
 
-**Sorted (Ascending):**
+**Sorted (ascending):**
 
-```json
-{
-  "age": 30,
-  "email": "user@example.com",
-  "is_active": true,
-  "name": "John Doe"
-}
+```xml
+<book id="bk101">
+  <author>boommanpro</author>
+  <tags>
+    <tag>xml</tag>
+    <tag>formatter</tag>
+  </tags>
+  <title>XML For You</title>
+  <year>2026</year>
+</book>
 ```
+
+Element names are compared by Unicode code point and are case-sensitive (uppercase letters come before lowercase ones). Attributes are not sorted and keep their position.
 
 <Refer />

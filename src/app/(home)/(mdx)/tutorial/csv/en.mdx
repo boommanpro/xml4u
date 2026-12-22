@@ -1,56 +1,83 @@
+import { getAssetPath } from "@/lib/utils";
 import Refer from "../Refer";
 
 export const metadata = {
   title: "How to Import or Export CSV?",
   keywords: "CSV to XML, XML to CSV, CSV converter, online CSV tool, convert CSV to XML, export XML to CSV",
   description:
-    "Easily convert your CSV data to XML or export XML to CSV with our online tool. Handles headers, nested structures, and various delimiters.",
+    "Easily convert your CSV data to XML or export XML to CSV with our online tool. Handles header and headerless files and various delimiters.",
 };
 
 # How to Import or Export CSV?
 
 CSV (Comma-Separated Values) is a plain text format widely used for storing tabular data, while XML (Extensible Markup Language) is a very popular data exchange format in web development. In different application scenarios, you may need to convert data between CSV and XML.
 
-<img src="/example/import-csv.webp" alt="Import CSV" style={{ marginBottom: 10 }} />
+<img src={getAssetPath("example/import-csv.webp")} alt="Import CSV" style={{ marginBottom: 10 }} />
 
 XML For You supports converting CSV to XML format, and also supports exporting XML to CSV format.
+
+## CSV to XML
 
 1. Click the "**Upload**" button in the sidebar and select CSV as the file type;
 2. Click the red dashed box and select your CSV file in the pop-up dialog;
 3. XML For You will automatically convert the CSV data to XML format and display it in the left editor, while the original CSV data will be displayed in the right editor.
+
+If the first line of the CSV file is a header, tick "**File contains header**" and the header becomes the element names of every row; otherwise each value is placed in a `<col>` element. In both cases everything is wrapped in a `<rows>` element, with one `<row>` per line.
 
 ### CSV to XML Example
 
 **Input CSV file:**
 
 ```csv
-name,age,city
-John,30,New York
-Jane,25,London
+sku,name,price
+A-1,Widget,19.99
+B-7,Gadget,4.50
 ```
 
 **Converted to XML (with header):**
 
-```json
-[
-  {
-    "name": "John",
-    "age": 30,
-    "city": "New York"
-  },
-  {
-    "name": "Jane",
-    "age": 25,
-    "city": "London"
-  }
-]
+```xml
+<rows>
+  <row>
+    <sku>A-1</sku>
+    <name>Widget</name>
+    <price>19.99</price>
+  </row>
+  <row>
+    <sku>B-7</sku>
+    <name>Gadget</name>
+    <price>4.50</price>
+  </row>
+</rows>
+```
+
+**Converted to XML (without header):**
+
+```xml
+<rows>
+  <row>
+    <col>sku</col>
+    <col>name</col>
+    <col>price</col>
+  </row>
+  <row>
+    <col>A-1</col>
+    <col>Widget</col>
+    <col>19.99</col>
+  </row>
+  <row>
+    <col>B-7</col>
+    <col>Gadget</col>
+    <col>4.50</col>
+  </row>
+</rows>
 ```
 
 ## XML to CSV
 
 Exporting XML to CSV makes it easy to import data into spreadsheet software (such as Excel, Google Sheets) for further analysis and visualization.
 
-XML For You supports converting XML to CSV format and downloading it locally.
+XML For You supports converting XML to CSV format and downloading it locally. The root element needs a single repeated child element (for example several `<row>` elements inside `<rows>`); each child element becomes one CSV row:
 
 1. Paste the XML data into the left editor;
 2. Click the "**Export**" button in the sidebar and select CSV as the file type;
@@ -61,27 +88,27 @@ XML For You supports converting XML to CSV format and downloading it locally.
 
 **Input XML data:**
 
-```json
-[
-  {
-    "product": "Laptop",
-    "price": 1200,
-    "in_stock": true
-  },
-  {
-    "product": "Mouse",
-    "price": 25,
-    "in_stock": false
-  }
-]
+```xml
+<rows>
+  <row>
+    <sku>A-1</sku>
+    <name>Widget</name>
+    <price>19.99</price>
+  </row>
+  <row>
+    <sku>B-7</sku>
+    <name>Gadget</name>
+    <price>4.50</price>
+  </row>
+</rows>
 ```
 
 **Exported CSV file:**
 
 ```csv
-product,price,in_stock
-Laptop,1200,true
-Mouse,25,false
+sku,name,price
+A-1,Widget,19.99
+B-7,Gadget,4.50
 ```
 
 <Refer />

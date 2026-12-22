@@ -1,3 +1,4 @@
+import { getAssetPath } from "@/lib/utils";
 import Refer from "../Refer";
 
 export const metadata = {
@@ -11,46 +12,72 @@ export const metadata = {
 
 CSV（逗号分隔值）是一种广泛用于存储表格数据的纯文本格式，而 XML（可扩展标记语言）则是在 Web 开发中极为流行的数据交换格式。在不同的应用场景下，您可能需要在 CSV 和 XML 之间进行数据转换。
 
-<img src="/example/import-csv.webp" alt="导入 CSV" style={{ marginBottom: 10 }} />
+<img src={getAssetPath("example/import-csv.webp")} alt="导入 CSV" style={{ marginBottom: 10 }} />
 
 XML For You 支持将 CSV 转换为 XML 格式，同时也支持将 XML 导出为 CSV 格式。
+
+## CSV 转 XML
 
 1. 点击侧边栏中的「**上传**」按钮，文件类型选择 CSV；
 2. 点击红色虚线的框，在弹出的对话框中选择您的 CSV 文件；
 3. XML For You 会自动将 CSV 数据转换为 XML 格式并显示在左侧编辑器中，而原始的 CSV 数据则会显示在右侧编辑器中。
+
+如果 CSV 文件的第一行是表头，勾选「**文件包含表头**」，表头会成为每一行的元素名；不勾选时，每个值都放在 `<col>` 元素中。两种情况外层都是 `<rows>` 元素，每一行是一个 `<row>`。
 
 ### CSV 转 XML 示例
 
 **输入的 CSV 文件:**
 
 ```csv
-name,age,city
-John,30,New York
-Jane,25,London
+sku,name,price
+A-1,Widget,19.99
+B-7,Gadget,4.50
 ```
 
-**转换为 XML (包含表头):**
+**转换为 XML（包含表头）:**
 
-```json
-[
-  {
-    "name": "John",
-    "age": 30,
-    "city": "New York"
-  },
-  {
-    "name": "Jane",
-    "age": 25,
-    "city": "London"
-  }
-]
+```xml
+<rows>
+  <row>
+    <sku>A-1</sku>
+    <name>Widget</name>
+    <price>19.99</price>
+  </row>
+  <row>
+    <sku>B-7</sku>
+    <name>Gadget</name>
+    <price>4.50</price>
+  </row>
+</rows>
+```
+
+**转换为 XML（不包含表头）:**
+
+```xml
+<rows>
+  <row>
+    <col>sku</col>
+    <col>name</col>
+    <col>price</col>
+  </row>
+  <row>
+    <col>A-1</col>
+    <col>Widget</col>
+    <col>19.99</col>
+  </row>
+  <row>
+    <col>B-7</col>
+    <col>Gadget</col>
+    <col>4.50</col>
+  </row>
+</rows>
 ```
 
 ## XML 转 CSV
 
 将 XML 导出为 CSV 可以方便地将数据导入到电子表格软件（如 Excel、Google Sheets）中进行进一步的分析和可视化。
 
-XML For You 支持将 XML 转换为 CSV 格式并下载到本地。
+XML For You 支持将 XML 转换为 CSV 格式并下载到本地。根元素下需要只有一组同名子元素（例如 `<rows>` 下的多个 `<row>`），每个子元素对应 CSV 的一行：
 
 1. 将 XML 数据黏贴到左侧编辑器中；
 2. 点击侧边栏中的「**导出**」按钮，文件类型选择 CSV；
@@ -61,27 +88,27 @@ XML For You 支持将 XML 转换为 CSV 格式并下载到本地。
 
 **输入的 XML 数据:**
 
-```json
-[
-  {
-    "product": "Laptop",
-    "price": 1200,
-    "in_stock": true
-  },
-  {
-    "product": "Mouse",
-    "price": 25,
-    "in_stock": false
-  }
-]
+```xml
+<rows>
+  <row>
+    <sku>A-1</sku>
+    <name>Widget</name>
+    <price>19.99</price>
+  </row>
+  <row>
+    <sku>B-7</sku>
+    <name>Gadget</name>
+    <price>4.50</price>
+  </row>
+</rows>
 ```
 
 **导出的 CSV 文件:**
 
 ```csv
-product,price,in_stock
-Laptop,1200,true
-Mouse,25,false
+sku,name,price
+A-1,Widget,19.99
+B-7,Gadget,4.50
 ```
 
 <Refer />

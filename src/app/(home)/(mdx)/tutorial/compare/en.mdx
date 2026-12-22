@@ -1,4 +1,4 @@
-import Script from "next/script";
+import { getAssetPath } from "@/lib/utils";
 import Refer from "../Refer";
 
 export const metadata = {
@@ -13,7 +13,7 @@ export const metadata = {
 
 XML For You provides an easy-to-use XML comparison feature that helps you quickly identify the differences between two XML data, supporting features like highlighting inline differences, synchronized scrolling, and automatic text comparison.
 
-<img src="/example/compare.webp" alt="XML Compare Feature" />
+<img src={getAssetPath("example/compare.webp")} alt="XML Compare Feature" />
 
 ## Steps
 

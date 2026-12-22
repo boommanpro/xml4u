@@ -2,97 +2,104 @@ import Refer from "../Refer";
 
 export const metadata = {
   title: "How to Escape and Unescape XML?",
-  keywords:
-    "XML escape, XML unescape, online XML tool, xml string escape, developer tools, escape special characters in XML",
+  keywords: "XML escape, XML unescape, XML entities, escape special characters, online XML escape tool",
   description:
-    "Easily escape and unescape XML strings online. Our free tool helps you format XML data for inclusion in strings or other contexts in one click.",
+    "Learn how to correctly escape and unescape special characters in XML, with examples, use cases and step-by-step instructions for the tool.",
 };
 
 # How to Escape and Unescape XML?
 
-Escaping and unescaping operations are very simple and easy to use in XML For You:
+Escaping and unescaping in XML For You is simple:
 
-1. Paste the original XML string into the left editor;
-2. Click "Search Command" at the top, find "**Escape**" or "**Unescape**", and click to execute.
+1. Paste the raw text into the left editor;
+2. Click "Search Command" at the top, find "**Escape**" or "**Unescape**" and run it.
 
-## Use Cases for XML Escaping
+"Escape" replaces `& < > " '` in the whole text with XML entities, giving you a string that can safely be placed inside XML text (or an attribute value); "Unescape" turns those entities back into the original characters.
 
-XML string escaping is the process of converting special characters into a format that can be safely transmitted, stored, or displayed without breaking the XML structure. Unescaping is the process of restoring escaped characters to their original form.
+## When XML Escaping Is Needed
 
-- **API Development**: XML payloads with special characters in the data;
-- **Configuration Files**: Correctly format XML containing file paths and special symbols;
-- **Log Management**: Escape newlines and special characters in XML logs;
-- **Data Import/Export**: Ensure data integrity during XML data transfer;
-- **Database Operations**: Safely store and retrieve XML strings containing special characters;
+XML escaping converts special characters into entity references that can be transmitted, stored or displayed safely without breaking the XML structure. Unescaping restores the entities to the original characters.
 
-XML string escaping is crucial because correct escaping ensures:
+- **Text content**: the content contains `<`, `>` or `&`, such as the expression `a < b` or the company name `Tom & Jerry`;
+- **Attribute values**: an attribute value contains quotes;
+- **Data import/export**: keep XML data intact while it is transferred;
+- **Logs and documentation**: when a piece of XML has to be shown as plain text.
 
-- **Data Integrity**: Prevents XML parsing errors caused by special characters;
-- **Security**: Avoids injection attacks in XML APIs;
-- **Compatibility**: Ensures consistent handling across different programming languages;
-- **Readability**: Maintains a clear string representation in logs and displays;
-
-## Common Special Characters That Need Escaping
+## Characters That Need Escaping
 
 <table>
   <thead>
     <tr>
       <th>Character</th>
       <th>Description</th>
-      <th>Escape Sequence</th>
-      <th>Example Usage</th>
+      <th>Entity</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>`"`</td>
-      <td>Double quote</td>
-      <td>`\"`</td>
-      <td>`{"name": "John\"Doe"}`</td>
+      <td>
+        <code>&amp;</code>
+      </td>
+      <td>ampersand</td>
+      <td>
+        <code>&amp;amp;</code>
+      </td>
     </tr>
     <tr>
-      <td>`\`</td>
-      <td>Backslash</td>
-      <td>`\\`</td>
-      <td>`{"path": "C:\\data\\file.json"}`</td>
+      <td>
+        <code>&lt;</code>
+      </td>
+      <td>less-than sign</td>
+      <td>
+        <code>&amp;lt;</code>
+      </td>
     </tr>
     <tr>
-      <td>`/`</td>
-      <td>Forward slash</td>
-      <td>`\/`</td>
-      <td>`{"url": "https://example.com"}`</td>
+      <td>
+        <code>&gt;</code>
+      </td>
+      <td>greater-than sign</td>
+      <td>
+        <code>&amp;gt;</code>
+      </td>
     </tr>
     <tr>
-      <td>`\b`</td>
-      <td>Backspace</td>
-      <td>`\\b`</td>
-      <td>`{"text": "Hello\\bWorld"}`</td>
+      <td>
+        <code>"</code>
+      </td>
+      <td>double quote</td>
+      <td>
+        <code>&amp;quot;</code>
+      </td>
     </tr>
     <tr>
-      <td>`\f`</td>
-      <td>Form feed</td>
-      <td>`\\f`</td>
-      <td>`{"data": "Report\\fPage 2"}`</td>
-    </tr>
-    <tr>
-      <td>`\n`</td>
-      <td>Newline</td>
-      <td>`\\n`</td>
-      <td>`{"message": "Line 1\\nLine 2"}`</td>
-    </tr>
-    <tr>
-      <td>`\r`</td>
-      <td>Carriage return</td>
-      <td>`\\r`</td>
-      <td>`{"log": "Status\\rUpdated"}`</td>
-    </tr>
-    <tr>
-      <td>`	`</td>
-      <td>Horizontal tab</td>
-      <td>`\\t`</td>
-      <td>`{"table": "Name\\tAge"}`</td>
+      <td>
+        <code>'</code>
+      </td>
+      <td>single quote</td>
+      <td>
+        <code>&amp;apos;</code>
+      </td>
     </tr>
   </tbody>
 </table>
+
+`&` and `<` must always be escaped in XML; `>` and the quotes may stay unescaped in most positions, but escaping everything is the safest.
+
+## Example
+
+**Raw text:**
+
+```xml
+<note to="ada">Tom & Jerry < 3</note>
+```
+
+**Escaped:**
+
+```text
+&lt;note to=&quot;ada&quot;&gt;Tom &amp; Jerry &lt; 3&lt;/note&gt;
+```
+
+Running "Unescape" on it restores the raw text above.
 
 <Refer />

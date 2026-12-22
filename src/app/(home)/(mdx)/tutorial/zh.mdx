@@ -1,8 +1,9 @@
+import { getAssetPath } from "@/lib/utils";
 import Refer from "./Refer";
 
 export const metadata = {
   title: "功能强大的在线 XML 工具使用教程",
-  keywords: "在线XML工具,XML格式化教程,XML验证方法,XML可视化工具,XML比较工具,XMLPath教程,jq命令教程,XML转换工具",
+  keywords: "在线XML工具,XML格式化教程,XML验证方法,XML可视化工具,XML比较工具,XML路径,XML转换工具",
   description:
     "XML For You在线XML工具教程：详细讲解XML格式化、验证、可视化、比较等功能的使用方法，帮助开发者快速掌握XML数据处理技巧，提升工作效率。",
 };
@@ -19,12 +20,30 @@ XML For You 充分考虑用户的需求，还提供了以下功能：
 
 - 拖拽上传：左右两侧编辑器都支持直接拖拽文件上传。
 
-  <img src="/example/drag-drop.webp" alt="拖拽上传" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/drag-drop.webp")}
+    width={500}
+    height={331}
+    alt="拖拽上传"
+    style={{ marginBottom: 10 }}
+  />
 
 - 展示 XML path：光标停留在左侧编辑器上时，会在底部状态栏展示当前光标所在的 XML path。
 
-  <img src="/example/json-path.webp" alt="展示 XML path" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/xml-path.webp")}
+    width={492}
+    height={340}
+    alt="展示 XML path"
+    style={{ marginBottom: 10 }}
+  />
 
-- XML 解析错误提示：当 XML 格式错误时，会在底部状态栏展示错误提示，点击错误信息的话，光标会定位到编辑器中的错误位置。
+- XML 解析错误提示：当 XML 无法解析时，会在底部状态栏展示错误提示和出错位置的上下文。
 
-  <img src="/example/validate-in-tutorial.webp" alt="校验 XML" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/validate-in-tutorial.webp")}
+    width={390}
+    height={340}
+    alt="校验 XML"
+    style={{ marginBottom: 10 }}
+  />

@@ -1,4 +1,4 @@
-import Script from "next/script";
+import { getAssetPath } from "@/lib/utils";
 import Refer from "../Refer";
 
 export const metadata = {
@@ -11,7 +11,7 @@ export const metadata = {
 
 XML For You 提供易用的 XML 比较功能，帮助您快速识别两个 XML 数据之间的差异，支持高亮展示行内差异、同步滚动、自动文本比较等功能。
 
-<img src="/example/compare.webp" alt="XML 比较功能" />
+<img src={getAssetPath("example/compare.webp")} alt="XML 比较功能" />
 
 ## 操作步骤
 

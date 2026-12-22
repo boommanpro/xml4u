@@ -1,9 +1,10 @@
+import { getAssetPath } from "@/lib/utils";
 import Refer from "./Refer";
 
 export const metadata = {
   title: "Powerful Online XML Tool Tutorial",
   keywords:
-    "online XML tools, XML formatter tutorial, XML validation method, XML visualization tool, XML comparison tool, XMLPath tutorial, jq command tutorial, XML conversion tool",
+    "online XML tools, XML formatter tutorial, XML validation method, XML visualization tool, XML comparison tool, XML path, XML conversion tool",
   description:
     "XML For You Online XML Tool Tutorial: Detailed explanation of how to use functions such as XML formatting, validation, visualization, and comparison to help developers quickly master XML data processing skills and improve work efficiency.",
 };
@@ -20,12 +21,30 @@ XML For You also provides the following features to fully meet user needs:
 
 - Drag and drop upload: Both the left and right editors support direct drag and drop file uploads.
 
-  <img src="/example/drag-drop.webp" alt="Drag and drop upload" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/drag-drop.webp")}
+    width={500}
+    height={331}
+    alt="Drag and drop upload"
+    style={{ marginBottom: 10 }}
+  />
 
 - Show XML path: When the cursor is on the left editor, the XML path of the current cursor position will be displayed in the bottom status bar.
 
-  <img src="/example/json-path.webp" alt="Show XML path" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/xml-path.webp")}
+    width={492}
+    height={340}
+    alt="Show XML path"
+    style={{ marginBottom: 10 }}
+  />
 
-- XML parsing error prompt: When the XML format is incorrect, an error prompt will be displayed in the bottom status bar. If you click the error message, the cursor will be located at the error position in the editor.
+- XML parsing error prompt: When the XML cannot be parsed, an error prompt and the context of the error position will be displayed in the bottom status bar.
 
-  <img src="/example/validate-in-tutorial.webp" alt="Validate XML" style={{ marginBottom: 10 }} />
+  <img
+    src={getAssetPath("example/validate-in-tutorial.webp")}
+    width={390}
+    height={340}
+    alt="Validate XML"
+    style={{ marginBottom: 10 }}
+  />

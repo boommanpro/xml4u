@@ -2,7 +2,6 @@ import Background from "@/components/Background";
 import LinkButton from "@/components/LinkButton";
 import Section from "@/components/Section";
 import Typography from "@/components/ui/typography";
-import { isCN } from "@/lib/env";
 import { getAssetPath } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
@@ -29,15 +28,12 @@ export default function Title() {
         <LinkButton className="mb-6 h-10" size="lg" variant="default" href="/editor">
           <Typography variant="h5">{t("try_now")}</Typography>
         </LinkButton>
-        <video
+        <img
           width="1280"
           height="720"
           className="mt-8 rounded-md shadow-2xl border sm:mt-12 block"
-          src={isCN ? "https://o.xml4u.cn/xml4u.mp4" : "https://o.xml4u.com/xml4u.mp4"}
-          poster={getAssetPath("example/xml4u.webp")}
-          autoPlay
-          loop
-          muted
+          src={getAssetPath("example/xml4u.webp")}
+          alt="XML For You"
         />
       </div>
       <Background variant="dots" size={20} />

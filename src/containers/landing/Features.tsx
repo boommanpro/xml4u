@@ -25,7 +25,7 @@ export default function Features() {
     {
       headline: t("Format"),
       description: t("Format_description"),
-      img: "example/nest-parse.webp",
+      img: "example/format.webp",
     },
     {
       headline: t("Validate"),
